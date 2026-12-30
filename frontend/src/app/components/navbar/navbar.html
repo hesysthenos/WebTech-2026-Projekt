@@ -1,0 +1,75 @@
+<nav class="bg-slate-900 text-white shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <!-- Logo / Titel -->
+      <a routerLink="/" class="text-lg font-bold tracking-wide"> Raumwerk </a>
+
+      <!-- Desktop-Links -->
+      <div class="hidden md:flex items-center gap-6">
+        <a routerLink="/services" routerLinkActive="text-sky-400" class="hover:text-sky-300"
+          >Services</a
+        >
+        <a routerLink="/tickets" routerLinkActive="text-sky-400" class="hover:text-sky-300"
+          >Tickets</a
+        >
+        <a routerLink="/forum" routerLinkActive="text-sky-400" class="hover:text-sky-300">Forum</a>
+      </div>
+
+      <!-- Benutzerinfo (Desktop) -->
+      <div class="hidden md:flex items-center gap-3">
+        @if (user(); as u) {
+          <span class="text-sm text-slate-300">
+            {{ u.name }} <span class="text-xs opacity-75">({{ u.role }})</span>
+          </span>
+          <button
+            (click)="logout()"
+            class="rounded bg-slate-700 px-3 py-1.5 text-sm hover:bg-slate-600"
+          >
+            Logout
+          </button>
+        } @else {
+          <a routerLink="/login" class="rounded bg-sky-600 px-3 py-1.5 text-sm hover:bg-sky-500">
+            Login
+          </a>
+        }
+      </div>
+
+      <!-- Burger-Button (Handy / Tablet) -->
+      <button
+        (click)="toggleMenu()"
+        class="md:hidden rounded p-2 hover:bg-slate-800"
+        aria-label="Menü öffnen"
+      >
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile-Menü -->
+  @if (menuOpen()) {
+    <div class="md:hidden border-t border-slate-700 px-4 py-3 space-y-2">
+      <a routerLink="/services" (click)="menuOpen.set(false)" class="block py-1 hover:text-sky-300"
+        >Services</a
+      >
+      <a routerLink="/tickets" (click)="menuOpen.set(false)" class="block py-1 hover:text-sky-300"
+        >Tickets</a
+      >
+      <a routerLink="/forum" (click)="menuOpen.set(false)" class="block py-1 hover:text-sky-300"
+        >Forum</a
+      >
+
+      <div class="border-t border-slate-700 pt-2 mt-2">
+        @if (user(); as u) {
+          <p class="text-sm text-slate-300 mb-2">{{ u.name }} ({{ u.role }})</p>
+          <button (click)="logout()" class="w-full rounded bg-slate-700 px-3 py-1.5 text-sm">
+            Logout
+          </button>
+        } @else {
+          <a routerLink="/login" class="block text-center rounded bg-sky-600 px-3 py-1.5 text-sm">
+            Login
+          </a>
+        }
+      </div>
+    </div>
+  }
+</nav>
