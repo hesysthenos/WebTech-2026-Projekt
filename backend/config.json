@@ -1,9 +1,0 @@
-{
-  "database": {
-    "host": "localhost",
-    "user": "postgres",
-    "password": "123456",
-    "db": "postgres",
-    "port": 5433
-  }
-}
