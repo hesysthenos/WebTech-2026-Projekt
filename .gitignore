@@ -1,0 +1,16 @@
+# Credentials (only .env.example belongs in the repo)
+.env
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+
+# Uploaded files
+backend/uploads/
+
+# Editor, system and logs
+.idea/
+.DS_Store
+Thumbs.db
+*.log
