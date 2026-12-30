@@ -157,6 +157,19 @@ Request body: `{ "action": "resolve", "resolution_summary": "..." }`
 | PUT    | `/attachments/:id`          | Uploader, Manager              | Replace a file                   |
 | DELETE | `/attachments/:id`          | Uploader, Manager              | Delete a file                    |
 
+### Forum
+
+| Method | Route                      | Role            | Purpose                                  |
+| ------ | -------------------------- | --------------- | ---------------------------------------- |
+| GET    | `/forum/threads`           | All             | List, pinned first, filter: `service_id` |
+| GET    | `/forum/threads/:id`       | All             | One thread with its posts                |
+| POST   | `/forum/threads`           | Client, Manager | Create                                   |
+| PATCH  | `/forum/threads/:id`       | Manager         | Set `is_pinned` or `is_locked`           |
+| DELETE | `/forum/threads/:id`       | Manager         | Delete with all posts                    |
+| POST   | `/forum/threads/:id/posts` | All             | Reply, `409` if the thread is locked     |
+| PATCH  | `/forum/posts/:id`         | Manager         | Set `is_official_answer`                 |
+| DELETE | `/forum/posts/:id`         | Manager         | Delete                                   |
+
 ### Reports and dashboard
 
 | Method | Route               | Role                   | Purpose                                                       |

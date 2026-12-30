@@ -169,6 +169,34 @@ CREATE TABLE notifications
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Forum: service_id is empty for general questions
+CREATE TABLE forum_threads
+(
+    id         SERIAL PRIMARY KEY,
+    tenant_id  INT          NOT NULL REFERENCES tenants (id),
+    service_id INT REFERENCES services (id) ON DELETE SET NULL,
+    author_id  INT          NOT NULL REFERENCES users (id),
+    title      VARCHAR(150) NOT NULL,
+    content    TEXT         NOT NULL,
+    is_pinned  BOOLEAN      NOT NULL DEFAULT FALSE,
+    is_locked  BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+
+-- Replies to a forum thread
+CREATE TABLE forum_posts
+(
+    id                 SERIAL PRIMARY KEY,
+    thread_id          INT         NOT NULL REFERENCES forum_threads (id) ON DELETE CASCADE,
+    author_id          INT         NOT NULL REFERENCES users (id),
+    content            TEXT        NOT NULL,
+    is_official_answer BOOLEAN     NOT NULL DEFAULT FALSE,
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_forum_threads_tenant ON forum_threads (tenant_id);
+CREATE INDEX idx_forum_posts_thread ON forum_posts (thread_id);
+
 -- Indexes for frequent queries
 CREATE INDEX idx_tickets_tenant ON tickets (tenant_id, status);
 CREATE INDEX idx_tickets_client ON tickets (client_id);
