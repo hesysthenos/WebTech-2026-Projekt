@@ -21,6 +21,7 @@ CREATE TABLE users
     role          VARCHAR(20)  NOT NULL DEFAULT 'CLIENT'
         CHECK (role IN ('CLIENT', 'MANAGER', 'SERVICE_OWNER', 'ACCOUNTANT')),
     is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
+    email_opt_out BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
@@ -74,6 +75,7 @@ CREATE TABLE tickets
     priority           VARCHAR(20)  NOT NULL DEFAULT 'MEDIUM'
         CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH', 'URGENT')),
     resolution_summary TEXT,
+    appointment_at     TIMESTAMPTZ,
     created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     resolved_at        TIMESTAMPTZ,

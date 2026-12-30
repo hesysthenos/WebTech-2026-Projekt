@@ -178,3 +178,12 @@ Values for `metric`: `TICKETS_PER_DAY`, `TICKETS_PER_WEEK`, `TICKETS_PER_MONTH`,
 | ------ | -------------------- | ---- | ----------------- |
 | GET    | `/notifications`     | All  | Own, newest first |
 | PATCH  | `/notifications/:id` | All  | Mark as read      |
+
+### Emails
+
+| Method | Route            | Role    | Purpose                                               |
+| ------ | ---------------- | ------- | ----------------------------------------------------- |
+| POST   | `/announcements` | Manager | Send a bulk email: `{ "subject": "", "message": "" }` |
+
+- Bulk emails skip users with `email_opt_out = true`. Users change this via `PATCH /profile`.
+- `appointment_at` is set via `PATCH /tickets/:id`.
