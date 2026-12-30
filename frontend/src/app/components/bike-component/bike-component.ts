@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {Bike} from '../../interfaces/bike';
-import {BikesService} from '../../services/bikes.service';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Bike } from '../../interfaces/bike';
+import { BikesService } from '../../services/bikes.service';
 
 @Component({
   selector: 'bike-component',
@@ -14,20 +14,18 @@ export class BikeComponent {
 
   @Output() deleteSuccess = new EventEmitter<number>();
 
-  constructor(private bikesService: BikesService) {
-  }
+  constructor(private bikesService: BikesService) {}
 
   deleteItem() {
     if (this.bike) {
       this.bikesService.deleteBike(this.bike.bike_id).subscribe({
-          next: (res) => {
-            this.deleteSuccess.emit(this.bike?.bike_id); // Notify parent
-          },
-          error: (err) => {
-            console.error("Could not delete bike", err)
-          }
-        }
-      )
+        next: (res) => {
+          this.deleteSuccess.emit(this.bike?.bike_id); // Notify parent
+        },
+        error: (err) => {
+          console.error('Could not delete bike', err);
+        },
+      });
     }
   }
 }
