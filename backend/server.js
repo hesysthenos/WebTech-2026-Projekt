@@ -7,9 +7,7 @@ app.use(express.static('public'));
 app.use(cors());
 app.use(express.json());
 
-const bikeRoutes = require('./routes/bike');
-
-app.use('/api/bikes', bikeRoutes);
+// Add routes here, e.g. app.use('/api/tickets', ticketRoutes);
 
 app.get('/', (req, res) => {
   res.setHeader('Content-Type', 'text/html');
