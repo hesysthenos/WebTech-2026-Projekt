@@ -111,6 +111,18 @@ CREATE TABLE work_logs
     updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Chat messages between the client and the assigned service owner
+CREATE TABLE ticket_messages
+(
+    id         SERIAL PRIMARY KEY,
+    ticket_id  INT         NOT NULL REFERENCES tickets (id) ON DELETE CASCADE,
+    sender_id  INT         NOT NULL REFERENCES users (id),
+    message    TEXT        NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_messages_ticket ON ticket_messages (ticket_id);
+
 -- At most one rating per ticket
 CREATE TABLE ratings
 (
