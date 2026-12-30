@@ -135,6 +135,15 @@ Request body: `{ "action": "resolve", "resolution_summary": "..." }`
 - `unclaim` and `unassign` clear `owner_id`. `resolve` sets `resolved_at`, `reopen` clears it.
 - The frontend only shows the actions in `allowed_actions` and has no hardcoded statuses.
 
+### Ticket chat
+
+| Method | Route                   | Role                           | Purpose                   |
+| ------ | ----------------------- | ------------------------------ | ------------------------- |
+| GET    | `/tickets/:id/messages` | Client, assigned Service Owner | Messages, oldest first    |
+| POST   | `/tickets/:id/messages` | Client, assigned Service Owner | Send: `{ "message": "" }` |
+
+New messages and status changes are also sent live via WebSocket. The server checks the JWT when the connection opens.
+
 ### Ratings
 
 | Method | Route                   | Role   | Purpose                                   |
