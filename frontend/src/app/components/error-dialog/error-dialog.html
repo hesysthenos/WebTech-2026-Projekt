@@ -1,0 +1,16 @@
+@if (ui.errorMessage(); as message) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+      <h2 class="text-lg font-semibold text-red-600">Fehler</h2>
+      <p class="mt-2 text-sm text-slate-700">{{ message }}</p>
+      <div class="mt-5 flex justify-end">
+        <button
+          (click)="ui.clearError()"
+          class="rounded bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+        >
+          Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+}
